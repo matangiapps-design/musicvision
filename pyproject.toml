@@ -45,6 +45,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+musicgen = [
+    "torch>=2.7",
+    "transformers>=4.40",
+]
 ml = [
     "torch>=2.7",
     "torchvision>=0.22",
@@ -86,6 +90,7 @@ dev = [
 
 [project.scripts]
 musicvision = "musicvision.cli:main"
+musicvision-generate-music = "musicvision.music_generation:main"
 
 [tool.ruff]
 target-version = "py311"
