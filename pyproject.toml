@@ -45,6 +45,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+musicgen = [
+    "torch>=2.7",
+    "transformers>=4.40",
+]
 ml = [
     "torch>=2.7",
     "torchvision>=0.22",
