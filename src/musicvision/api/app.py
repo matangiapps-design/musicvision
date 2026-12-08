@@ -26,6 +26,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from musicvision.api.huggingface import router as huggingface_router
 from musicvision.jobs import JobManager, JobManagerError
 from musicvision.models import (
     ApprovalStatus,
@@ -49,6 +50,7 @@ from musicvision.project import ProjectService
 log = logging.getLogger(__name__)
 
 app = FastAPI(title="MusicVision", version="0.1.0")
+app.include_router(huggingface_router)
 
 # CORS for React dev server
 app.add_middleware(
