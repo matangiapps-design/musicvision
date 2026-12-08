@@ -18,7 +18,18 @@ router = APIRouter(prefix="/api/integrations/huggingface", tags=["integrations"]
 
 
 def _token() -> str | None:
-    return os.getenv("HUGGINGFACE_TOKEN") or os.getenv("HF_TOKEN")
+    configured = os.getenv("HUGGINGFACE_TOKEN") or os.getenv("HF_TOKEN")
+    if configured:
+        return configured.strip() or None
+    # Respect credentials saved by `hf auth login` without requiring the
+    # optional huggingface_hub package in the API's base installation.
+    hf_home = os.getenv("HF_HOME", "~/.cache/huggingface")
+    token_file = os.path.join(os.path.expanduser(hf_home), "token")
+    try:
+        with open(token_file, encoding="utf-8") as token_stream:
+            return token_stream.read().strip() or None
+    except OSError:
+        return None
 
 
 def _request_json(url: str, token: str | None = None) -> object:
