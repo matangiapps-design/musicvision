@@ -81,6 +81,9 @@ ml = [
     # pip install "audio-separator[gpu]"
     # (not listed here because it pulls onnxruntime-gpu which conflicts on some systems)
 ]
+mcp = [
+    "mcp>=1.0.0",
+]
 dev = [
     "pytest>=8.0",
     "pytest-asyncio>=0.23",
@@ -91,6 +94,7 @@ dev = [
 [project.scripts]
 musicvision = "musicvision.cli:main"
 musicvision-generate-music = "musicvision.music_generation:main"
+musicvision-mcp = "musicvision.mcp_server:mcp.run"
 
 [tool.ruff]
 target-version = "py311"

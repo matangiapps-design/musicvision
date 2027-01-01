@@ -98,6 +98,29 @@ cd frontend && npm install && npm run dev        # React UI at http://localhost:
 
 ---
 
+## MCP Integration — Long-Form Video
+
+MusicVision can be controlled by an MCP client through a local stdio server. The MCP tools reuse the existing pipeline rather than implementing a second renderer:
+
+- `generate_video_clips(project_dir, engine)` — render pending scenes using `humo` or `ltx_video`.
+- `assemble_video(project_dir, approved_only)` — assemble scene clips and the original project audio.
+- `generate_long_video(project_dir, engine)` — run generation followed by assembly in one MCP call.
+
+A five-minute project is rendered as multiple scene clips. Scenes that exceed an engine's clip limit are split and chained by the existing pipeline, then assembled into one MP4. This is not a single five-minute model inference.
+
+### Install and run
+
+```bash
+uv sync --extra mcp
+uv run musicvision-mcp
+```
+
+Configure your MCP client to launch `uv run musicvision-mcp` from the MusicVision repository directory using the client's local stdio-server configuration.
+
+**Project requirement:** the project must already contain its audio, scene segmentation, prompts, and reference images. This first MCP integration drives the existing audio-backed MusicVision workflow; it does not yet provide standalone prompt-only Wan text-to-video generation. The `humo` option uses MusicVision's existing HuMo/Wan-derived audio-reactive implementation; it should not be confused with a separate stock Wan 2.1 T2V backend.
+
+---
+
 ## Hardware Requirements
 
 ### Linux / WSL2 / Windows (CUDA)
